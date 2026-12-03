@@ -184,16 +184,21 @@ class MovieTest(unittest.TestCase):
     def test_fields_and_runtime_rounding(self):
         built = sync.build_movie(movie("Die Hard", 1988, ticks=79_200_000_000, last="2026-11-27T01:37:37.6605287Z", mid="abc"))
         self.assertEqual(built, {
-            "id": "abc", "name": "Die Hard", "year": 1988, "runtime_min": 132,
+            "name": "Die Hard", "year": 1988, "tmdb": None, "runtime_min": 132,
             "last_activity": "2026-11-27T01:37:37Z",
         })
         # Ticks are 100 ns: 6e8 per minute. 82.4 min -> 82, 82.6 min -> 83.
         self.assertEqual(sync.build_movie(movie("A", ticks=49_440_000_000))["runtime_min"], 82)
         self.assertEqual(sync.build_movie(movie("A", ticks=49_560_000_000))["runtime_min"], 83)
 
+    def test_tmdb_id(self):
+        built = sync.build_movie({"Id": "x", "Name": "Die Hard", "ProviderIds": {"Tmdb": 562}})
+        self.assertEqual(built["tmdb"], "562")
+        self.assertNotIn("id", built)
+
     def test_missing_runtime_year_date(self):
         built = sync.build_movie({"Id": "x", "Name": "Bare", "UserData": {"Played": True}})
-        self.assertEqual(built, {"id": "x", "name": "Bare", "year": None, "runtime_min": None, "last_activity": None})
+        self.assertEqual(built, {"name": "Bare", "year": None, "tmdb": None, "runtime_min": None, "last_activity": None})
 
     def test_snapshot_keeps_played_sorted_newest_first(self):
         films = [

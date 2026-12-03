@@ -134,7 +134,7 @@ class Jellyfin:
             Recursive="true",
             IncludeItemTypes="Movie",
             Filters="IsPlayed",
-            Fields="ProductionYear,UserData,RunTimeTicks",
+            Fields="ProductionYear,UserData,RunTimeTicks,ProviderIds",
         )["Items"]
 
 
@@ -289,10 +289,11 @@ def sort_series(series_list):
 def build_movie(movie):
     """One played Jellyfin movie as it appears in progress.json."""
     ticks = movie.get("RunTimeTicks")
+    tmdb = (movie.get("ProviderIds") or {}).get("Tmdb")
     return {
-        "id": movie.get("Id"),
         "name": movie.get("Name", ""),
         "year": movie.get("ProductionYear"),
+        "tmdb": str(tmdb) if tmdb else None,
         "runtime_min": round(ticks / 6e8) if ticks else None,
         "last_activity": iso_utc((movie.get("UserData") or {}).get("LastPlayedDate")),
     }
