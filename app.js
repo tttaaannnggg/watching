@@ -98,7 +98,11 @@
     });
     bar.append(segs);
 
-    bar._episodes = eps;
+    bar._count = eps.length;
+    bar._tip = (i) => [
+      el("span", "code", code(eps[i])),
+      document.createTextNode(` · ${eps[i].title || "Untitled"} · ${stateText(eps[i])}`),
+    ];
     bar._minWidth = eps.length * SEG_MIN + Math.max(0, eps.length - 1);
     return bar;
   }
@@ -122,12 +126,7 @@
       now.append(el("span", "sep", "·"), el("span", "ep-title", show.current.title));
     }
     meta.append(now);
-    if (show.last_activity) {
-      const t = el("time", "when", `updated ${relative(show.last_activity)}`);
-      t.dateTime = show.last_activity;
-      t.title = fullDate.format(new Date(show.last_activity));
-      meta.append(t);
-    }
+    if (show.last_activity) meta.append(when("updated", show.last_activity));
     if (show.seasons && show.seasons.length) {
       const { season, offset } = currentSeason(show);
       const caption = seasonCaption(show, season);
@@ -135,6 +134,65 @@
     } else {
       card.append(meta);
     }
+    return card;
+  }
+
+  function when(verb, iso) {
+    const t = el("time", "when", `${verb} ${relative(iso)}`);
+    t.dateTime = iso;
+    t.title = fullDate.format(new Date(iso));
+    return t;
+  }
+
+  function runtime(min) {
+    const h = Math.floor(min / 60);
+    const m = Math.round(min % 60);
+    if (!h) return `${m}m`;
+    return m ? `${h}h ${m}m` : `${h}h`;
+  }
+
+  // A finished film: one watched segment spanning the whole bar, no current-episode dot.
+  function renderMovieBar(movie) {
+    const bar = el("div", "bar");
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", "Movie: watched");
+    bar.tabIndex = 0;
+    const segs = el("div", "segs");
+    segs.setAttribute("aria-hidden", "true");
+    const seg = el("div", "seg watched");
+    seg.dataset.i = 0;
+    segs.append(seg);
+    bar.append(segs);
+
+    const label = movie.year ? `${movie.name} (${movie.year})` : movie.name;
+    bar._count = 1;
+    bar._tip = () => {
+      const nodes = [el("span", "code", label), document.createTextNode(" · watched")];
+      if (movie.last_activity) {
+        nodes.push(document.createTextNode(` · ${fullDate.format(new Date(movie.last_activity))}`));
+      }
+      return nodes;
+    };
+    bar._minWidth = SEG_MIN;
+    return bar;
+  }
+
+  function renderMovie(movie) {
+    const card = el("article", "card");
+    const h = el("h2", null, movie.name);
+    if (movie.year) h.append(el("span", "year", String(movie.year)));
+    card.append(h);
+
+    const meta = el("p", "meta");
+    const now = el("span", "now");
+    now.append(el("span", "pos", "Finished"));
+    if (movie.runtime_min) now.append(el("span", "sep", "·"), el("span", "ep-title", runtime(movie.runtime_min)));
+    meta.append(now);
+    if (movie.last_activity) meta.append(when("watched", movie.last_activity));
+
+    const caption = el("p", "season-caption");
+    caption.append(el("span", "tag", "Movie"));
+    card.append(meta, caption, renderMovieBar(movie));
     return card;
   }
 
@@ -169,15 +227,11 @@
   function show(bar, index, pinned) {
     hide();
     const seg = bar.querySelector(`.seg[data-i="${index}"]`);
-    const ep = bar._episodes[index];
-    if (!seg || !ep) return;
+    if (!seg || index >= bar._count) return;
     active = { bar, index, pinned };
     seg.classList.add("active");
 
-    tip.replaceChildren(
-      el("span", "code", code(ep)),
-      document.createTextNode(` · ${ep.title || "Untitled"} · ${stateText(ep)}`),
-    );
+    tip.replaceChildren(...bar._tip(index));
     tip.hidden = false;
 
     const r = seg.getBoundingClientRect();
@@ -217,7 +271,7 @@
       if (e.pointerType === "mouse" && active && !active.pinned) hide();
     });
     bar.addEventListener("keydown", (e) => {
-      const last = bar._episodes.length - 1;
+      const last = bar._count - 1;
       const cur = active && active.bar === bar ? active.index : -1;
       const next = {
         ArrowRight: Math.min(cur + 1, last),
@@ -248,7 +302,9 @@
   async function load() {
     let data;
     try {
-      const res = await fetch(`data/progress.json?t=${Date.now()}`, { cache: "no-store" });
+      const mock = new URLSearchParams(location.search).get("mock") === "movies";
+      const file = mock ? "data/progress.mock.json" : "data/progress.json";
+      const res = await fetch(`${file}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       data = await res.json();
     } catch (err) {
@@ -257,11 +313,21 @@
       return;
     }
 
+    // Shows and films in one list, newest activity first (stable, so ties keep sync's order).
     const series = Array.isArray(data.series) ? data.series : [];
-    if (series.length === 0) {
+    const movies = Array.isArray(data.movies) ? data.movies : [];
+    const entries = [
+      ...series.map((item) => ({ item, render: renderCard })),
+      ...movies.map((item) => ({ item, render: renderMovie })),
+    ];
+    if (movies.length) {
+      const at = (e) => Date.parse(e.item.last_activity) || -Infinity;
+      entries.sort((a, b) => at(b) - at(a));
+    }
+    if (entries.length === 0) {
       status("Nothing in progress right now.");
     } else {
-      main.replaceChildren(...series.map(renderCard));
+      main.replaceChildren(...entries.map((e) => e.render(e.item)));
       for (const bar of main.querySelectorAll(".bar")) wire(bar);
       layoutAll();
       let width = main.clientWidth;
