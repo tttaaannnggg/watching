@@ -139,10 +139,7 @@ header.site .sub {
 
 .seg.watched { background: var(--ink); border-color: var(--ink); }
 
-.seg.in_progress {
-  border-color: var(--ink);
-  background: linear-gradient(to right, var(--ink) var(--pct, 0%), var(--paper) var(--pct, 0%));
-}
+/* In-progress episodes render as unwatched; the current-episode dot marks where she is. */
 
 /* Current episode: a small dot under its segment, findable even at 2px wide. */
 .seg.current { position: relative; }

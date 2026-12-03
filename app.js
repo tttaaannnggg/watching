@@ -86,7 +86,6 @@
       for (const ep of season.episodes) {
         const seg = el("div", `seg ${ep.state}`);
         seg.dataset.i = episodes.length;
-        if (ep.state === "in_progress") seg.style.setProperty("--pct", `${Math.max(0, Math.min(100, ep.pct || 0))}%`);
         if (show.current && show.current.index === episodes.length) seg.classList.add("current");
         episodes.push(ep);
         segs.append(seg);
