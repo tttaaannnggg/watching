@@ -67,7 +67,7 @@ header.site .sub {
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* next + date always share one line; the episode title ellipsizes */
   align-items: baseline;
   column-gap: 0.8em;
   margin: 0.2rem 0 0.7rem;
@@ -89,8 +89,8 @@ header.site .sub {
 .meta .pos { font-weight: 700; }
 .meta .sep { margin: 0 0.4em; }
 
-/* Caption; after the title on wide screens, wraps and right-aligns on narrow ones. */
-.meta .when { margin-left: auto; white-space: nowrap; font-size: 0.85rem; color: var(--lane); }
+/* Caption, right-aligned on the same line as Next/Finished at every width. */
+.meta .when { margin-left: auto; flex: none; white-space: nowrap; font-size: 0.85rem; color: var(--lane); }
 
 /* ---- segmented bar: meaning by fill and outline, not colour ---- */
 
