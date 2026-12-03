@@ -98,11 +98,7 @@
     });
     bar.append(segs);
 
-    bar._count = eps.length;
-    bar._tip = (i) => [
-      el("span", "code", code(eps[i])),
-      document.createTextNode(` · ${eps[i].title || "Untitled"} · ${stateText(eps[i])}`),
-    ];
+    bar._episodes = eps;
     bar._minWidth = eps.length * SEG_MIN + Math.max(0, eps.length - 1);
     return bar;
   }
@@ -151,32 +147,6 @@
     return m ? `${h}h ${m}m` : `${h}h`;
   }
 
-  // A finished film: one watched segment spanning the whole bar, no current-episode dot.
-  function renderMovieBar(movie) {
-    const bar = el("div", "bar");
-    bar.setAttribute("role", "img");
-    bar.setAttribute("aria-label", "Movie: watched");
-    bar.tabIndex = 0;
-    const segs = el("div", "segs");
-    segs.setAttribute("aria-hidden", "true");
-    const seg = el("div", "seg watched");
-    seg.dataset.i = 0;
-    segs.append(seg);
-    bar.append(segs);
-
-    const label = movie.year ? `${movie.name} (${movie.year})` : movie.name;
-    bar._count = 1;
-    bar._tip = () => {
-      const nodes = [el("span", "code", label), document.createTextNode(" · watched")];
-      if (movie.last_activity) {
-        nodes.push(document.createTextNode(` · ${fullDate.format(new Date(movie.last_activity))}`));
-      }
-      return nodes;
-    };
-    bar._minWidth = SEG_MIN;
-    return bar;
-  }
-
   function renderMovie(movie) {
     const card = el("article", "card");
     const h = el("h2", null, movie.name);
@@ -192,7 +162,7 @@
 
     const caption = el("p", "season-caption");
     caption.append(el("span", "tag", "Movie"));
-    card.append(meta, caption, renderMovieBar(movie));
+    card.append(meta, caption);
     return card;
   }
 
@@ -227,11 +197,15 @@
   function show(bar, index, pinned) {
     hide();
     const seg = bar.querySelector(`.seg[data-i="${index}"]`);
-    if (!seg || index >= bar._count) return;
+    const ep = bar._episodes[index];
+    if (!seg || !ep) return;
     active = { bar, index, pinned };
     seg.classList.add("active");
 
-    tip.replaceChildren(...bar._tip(index));
+    tip.replaceChildren(
+      el("span", "code", code(ep)),
+      document.createTextNode(` · ${ep.title || "Untitled"} · ${stateText(ep)}`),
+    );
     tip.hidden = false;
 
     const r = seg.getBoundingClientRect();
@@ -271,7 +245,7 @@
       if (e.pointerType === "mouse" && active && !active.pinned) hide();
     });
     bar.addEventListener("keydown", (e) => {
-      const last = bar._count - 1;
+      const last = bar._episodes.length - 1;
       const cur = active && active.bar === bar ? active.index : -1;
       const next = {
         ArrowRight: Math.min(cur + 1, last),
