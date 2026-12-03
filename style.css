@@ -1,84 +1,67 @@
 :root {
-  --bg: #fbfaf8;
-  --card: #ffffff;
-  --text: #1d1c1a;
-  --muted: #5f5b55;
-  --line: #e7e3dd;
-  --fill: #2f6f5e;
-  --track: #e2ded6;
-  --focus: #2f6f5e;
+  color-scheme: light;
+  --ink: #000;
+  --paper: #fff;
+  --lane: #8a8a8a;
   --seg-gap: 1px;
   --season-gap: 6px;
   --seg-h: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141413;
-    --card: #1c1c1a;
-    --text: #ecebe7;
-    --muted: #a8a49c;
-    --line: #2c2b28;
-    --fill: #6cc3a6;
-    --track: #34332f;
-    --focus: #6cc3a6;
-  }
-}
-
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; font-size: 16px; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  max-width: 46rem;
-  margin-inline: auto;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans", "Liberation Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 44rem;
   padding: 2rem 1rem 3rem;
 }
 
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lane); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2.5px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 header.site h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
 }
 
 header.site .sub {
-  margin: 0.15rem 0 1.5rem;
-  color: var(--muted);
-  font-size: 0.95rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
 }
 
-#shows {
-  display: grid;
-  gap: 0.9rem;
-}
+#shows { display: block; }
 
-.status {
-  color: var(--muted);
-  padding: 1.5rem 0;
-}
+.status { color: var(--lane); padding: 1.5rem 0; margin: 0; }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.9rem 1rem 1rem;
   min-width: 0;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--ink);
 }
+.card:first-child { border-top: 0; padding-top: 0.25rem; }
 
 .card h2 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 620;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .card h2 .year {
-  color: var(--muted);
+  color: var(--lane);
   font-weight: 400;
   margin-left: 0.35em;
 }
@@ -88,9 +71,8 @@ header.site .sub {
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.8em;
-  margin: 0.15rem 0 0.7rem;
-  color: var(--muted);
-  font-size: 0.875rem;
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
   min-width: 0;
 }
@@ -105,14 +87,13 @@ header.site .sub {
   white-space: nowrap;
 }
 
-.meta .pos { color: var(--text); font-weight: 560; }
-
+.meta .pos { font-weight: 700; }
 .meta .sep { margin: 0 0.4em; }
 
-/* Sits after the title on wide cards; wraps and right-aligns on narrow ones. */
-.meta .when { margin-left: auto; white-space: nowrap; }
+/* Caption; after the title on wide screens, wraps and right-aligns on narrow ones. */
+.meta .when { margin-left: auto; white-space: nowrap; font-size: 0.85rem; color: var(--lane); }
 
-/* ---- segmented bar ---- */
+/* ---- segmented bar: meaning by fill and outline, not colour ---- */
 
 .bar {
   display: flex;
@@ -121,11 +102,10 @@ header.site .sub {
   padding-bottom: 7px; /* room for the current-episode dot */
   touch-action: pan-y;
   cursor: default;
-  border-radius: 4px;
   outline-offset: 3px;
 }
 
-.bar:focus-visible { outline: 2px solid var(--focus); }
+.bar:focus-visible { outline: 2px solid var(--ink); }
 
 .season {
   min-width: 0;
@@ -135,9 +115,9 @@ header.site .sub {
 }
 
 .season-label {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   line-height: 1.25;
-  color: var(--muted);
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: clip;
@@ -152,12 +132,14 @@ header.site .sub {
 .seg {
   flex: 1 1 0;
   min-width: 0;
-  border-radius: 2px;
-  background: var(--track);
+  border-radius: 0;
+  background: var(--paper);
+  border: 1px solid var(--lane);
 }
 
-.seg.watched { background: var(--fill); }
+.seg.watched { background: var(--ink); border-color: var(--ink); }
 
+/* In-progress episodes render as unwatched; the current-episode dot marks where she is. */
 
 /* Current episode: a small dot under its segment, findable even at 2px wide. */
 .seg.current { position: relative; }
@@ -171,14 +153,14 @@ header.site .sub {
   height: 4px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--ink);
 }
 
-.bar.wrap .seg.current { outline: 1px solid var(--text); outline-offset: 1px; }
+.bar.wrap .seg.current { outline: 1px solid var(--ink); outline-offset: 1px; }
 .bar.wrap .seg.current::after { content: none; }
 
 .seg.active {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
   position: relative;
   z-index: 1;
@@ -198,34 +180,31 @@ header.site .sub {
   row-gap: 3px;
 }
 
-.bar.wrap .seg { border-radius: 1.5px; }
-
-/* ---- tooltip ---- */
+/* ---- tooltip: Ink inverted tag ---- */
 
 .tip {
   position: absolute;
   z-index: 10;
   max-width: min(22rem, calc(100vw - 16px));
   padding: 0.3rem 0.55rem;
-  border-radius: 6px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 0.8rem;
-  line-height: 1.3;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+  line-height: 1.35;
   pointer-events: none;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
 }
 
-.tip .code { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tip .code { font-variant-numeric: tabular-nums; font-weight: 700; }
 
 footer.site {
   margin-top: 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--lane);
   text-align: center;
 }
 
 @media (max-width: 420px) {
   body { padding: 1.25rem 0.75rem 2rem; }
-  .card { padding: 0.8rem 0.8rem 0.9rem; }
 }
