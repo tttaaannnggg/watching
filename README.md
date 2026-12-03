@@ -8,8 +8,7 @@ next/in-progress episode; the last season once finished, the first before starti
 per episode *of the current season*, watched segments filled, unwatched ones outlined (an
 in-progress episode still counts as unwatched). Long seasons wrap onto several rows instead of
 overflowing. Directly above the bar is the caption `Season N of M` (M = seasons in the library;
-if the numbering doesn't run 1…M, e.g. only season 6 is present, it reads
-`Season 6 · 1 season in library`). Above that is where you are (`S06E10 · Title`,
+if the numbering doesn't run 1…M, e.g. only season 6 is present, it just reads `Season 6`). Above that is where you are (`S06E10 · Title`,
 `Next: S01E08`, or `Finished`); a small dot marks that episode's segment. Tap or hover a segment
 (or focus the bar and use ←/→) for `S01E07 · Title · watched/watching/unwatched`.
 

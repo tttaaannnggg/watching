@@ -69,7 +69,7 @@
     const contiguous = show.seasons.every((s, i) => s.number === i + 1);
     const name = season.number === 0 ? "Specials" : `Season ${season.number}`;
     if (contiguous) return `${name} of ${count}`;
-    return `${name} · ${count} season${count === 1 ? "" : "s"} in library`;
+    return name;
   }
 
   // ------------------------------------------------------------ rendering
