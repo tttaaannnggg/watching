@@ -2,6 +2,7 @@
 
 (() => {
   const SEG_MIN = 2; // px, narrowest segment before a bar wraps
+  const PAGE = 10; // entries rendered at a time
   const main = document.getElementById("shows");
   const footer = document.getElementById("footer");
   const tip = document.getElementById("tip");
@@ -122,12 +123,7 @@
       now.append(el("span", "sep", "·"), el("span", "ep-title", show.current.title));
     }
     meta.append(now);
-    if (show.last_activity) {
-      const t = el("time", "when", `updated ${relative(show.last_activity)}`);
-      t.dateTime = show.last_activity;
-      t.title = fullDate.format(new Date(show.last_activity));
-      meta.append(t);
-    }
+    if (show.last_activity) meta.append(when("updated", show.last_activity));
     if (show.seasons && show.seasons.length) {
       const { season, offset } = currentSeason(show);
       const caption = seasonCaption(show, season);
@@ -135,6 +131,37 @@
     } else {
       card.append(meta);
     }
+    return card;
+  }
+
+  function when(verb, iso) {
+    const t = el("time", "when", `${verb} ${relative(iso)}`);
+    t.dateTime = iso;
+    t.title = fullDate.format(new Date(iso));
+    return t;
+  }
+
+  function runtime(min) {
+    const h = Math.floor(min / 60);
+    const m = Math.round(min % 60);
+    if (!h) return `${m}m`;
+    return m ? `${h}h ${m}m` : `${h}h`;
+  }
+
+  function renderMovie(movie) {
+    const card = el("article", "card");
+    const h = el("h2", null, movie.name);
+    if (movie.year) h.append(el("span", "year", String(movie.year)));
+    card.append(h);
+
+    const meta = el("p", "meta");
+    const now = el("span", "now");
+    now.append(el("span", "pos", "Finished"));
+    if (movie.runtime_min) now.append(el("span", "sep", "·"), el("span", "ep-title", runtime(movie.runtime_min)));
+    meta.append(now);
+    if (movie.last_activity) meta.append(when("watched", movie.last_activity));
+
+    card.append(meta);
     return card;
   }
 
@@ -245,6 +272,60 @@
     main.replaceChildren(el("p", "status", text));
   }
 
+  // Render `entries` PAGE at a time: the next page loads when the end of the list scrolls
+  // near the viewport, or from the "Load more" button (always there while more remain).
+  function paginate(entries) {
+    let rendered = 0;
+    let more = null;
+    let count = null;
+    let observer = null;
+
+    function next() {
+      const nodes = entries.slice(rendered, rendered + PAGE).map((e) => e.render(e.item));
+      rendered += nodes.length;
+      main.append(...nodes);
+      for (const node of nodes) {
+        for (const bar of node.querySelectorAll(".bar")) {
+          wire(bar);
+          layout(bar);
+        }
+      }
+      if (!more) return;
+      if (rendered >= entries.length) {
+        if (observer) observer.disconnect();
+        more.remove();
+        return;
+      }
+      count.textContent = `${rendered} of ${entries.length}`;
+      if (observer) {
+        // Re-observing reports the current intersection, so a page that still leaves the
+        // sentinel in range loads the next one too.
+        observer.unobserve(more);
+        observer.observe(more);
+      }
+    }
+
+    main.replaceChildren();
+    if (entries.length > PAGE) {
+      more = el("div", "more");
+      const button = el("button", null, "Load more");
+      button.type = "button";
+      button.addEventListener("click", next);
+      count = el("span", "count");
+      more.append(button, count);
+      main.after(more);
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(
+          (records) => {
+            if (records.some((r) => r.isIntersecting)) next();
+          },
+          { rootMargin: "400px" },
+        );
+      }
+    }
+    next();
+  }
+
   async function load() {
     let data;
     try {
@@ -257,13 +338,20 @@
       return;
     }
 
+    // Shows and films in one list, newest activity first; undated last (stable, so ties
+    // keep sync's order).
     const series = Array.isArray(data.series) ? data.series : [];
-    if (series.length === 0) {
+    const movies = Array.isArray(data.movies) ? data.movies : [];
+    const entries = [
+      ...series.map((item) => ({ item, render: renderCard })),
+      ...movies.map((item) => ({ item, render: renderMovie })),
+    ];
+    const at = (e) => Date.parse(e.item.last_activity) || -Infinity;
+    entries.sort((a, b) => at(b) - at(a) || 0);
+    if (entries.length === 0) {
       status("Nothing in progress right now.");
     } else {
-      main.replaceChildren(...series.map(renderCard));
-      for (const bar of main.querySelectorAll(".bar")) wire(bar);
-      layoutAll();
+      paginate(entries);
       let width = main.clientWidth;
       new ResizeObserver(() => {
         if (main.clientWidth === width) return;

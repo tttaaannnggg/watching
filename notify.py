@@ -128,7 +128,8 @@ def episode_key(series, ep):
 
 
 def watched_episodes(snapshot):
-    """[(series, episode, key)] for every watched episode, series oldest activity first."""
+    """[(series, episode, key)] for every watched episode, series oldest activity first.
+    Only series: the snapshot's `movies` are never announced."""
     out = []
     for series in reversed(snapshot["series"]):
         for season in series["seasons"]:

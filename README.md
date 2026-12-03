@@ -12,6 +12,11 @@ if the numbering doesn't run 1…M, e.g. only season 6 is present, it just reads
 `Next: S01E08`, or `Finished`); a small dot marks that episode's segment. Tap or hover a segment
 (or focus the bar and use ←/→) for `S01E07 · Title · watched/watching/unwatched`.
 
+Finished movies are listed too, intermixed with the shows by newest activity: a card with the
+title, year, `Finished · 2h 12m` and when it was watched, no bar. The list shows 10 entries at
+first and loads the next 10 whenever its end scrolls near the screen; a `Load more` link (with a
+`10 of 23` count) below the list does the same and disappears once everything is shown.
+
 ## Layout
 
 | Path | What |
@@ -32,6 +37,11 @@ builds one entry per show: name, year, TMDB id, `last_activity` (newest episode 
 watched/total counts, and every episode's state (`watched`, `in_progress` with a percentage, or
 `unwatched`). An episode with a resume position counts as in progress even if Jellyfin also marks
 it played (a rewatch). Shows are sorted by most recent activity.
+
+Movies come next to `series` as a top-level `movies` array: every movie Jellyfin marks played
+(in-progress or unwatched ones are left out), newest first, as `id` (Jellyfin item id), `name`,
+`year`, `runtime_min` and `last_activity` (last play date, UTC). They are not filtered by age and
+never trigger Discord notifications.
 
 The file is only rewritten when something other than the `generated` timestamp changed, so the
 timer does not produce empty commits.
@@ -78,8 +88,8 @@ Keep that file `chmod 600`.
 - `user`: Jellyfin user name whose progress is published.
 - `include_inactive`: also list shows with nothing watched or in progress.
 - `include_specials`: include Season 0 and unnumbered seasons (bonus material).
-- `exclude`: series names to hide (case-insensitive). Hidden shows are never announced either,
-  and are left out of the `/watch` library list.
+- `exclude`: series or movie names to hide (case-insensitive). Hidden shows are never announced
+  either, and are left out of the `/watch` library list.
 - `notify.enabled`: send Discord messages for newly watched episodes.
 - `notify.titles`: include the episode title in single-episode messages.
 - `notify.bulk_threshold`: more newly watched episodes than this in one run counts as a bulk

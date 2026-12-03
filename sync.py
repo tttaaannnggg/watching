@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snapshot a Jellyfin user's per-episode watch progress into data/progress.json.
+"""Snapshot a Jellyfin user's per-episode watch progress and finished movies into data/progress.json.
 
 Connection settings come from the environment or from a local env file outside
 the repo (default ~/.config/watching/sync.env, override with WATCHING_ENV_FILE):
@@ -126,6 +126,15 @@ class Jellyfin:
     def episodes(self, uid, series_id):
         return self.get(
             f"/Shows/{series_id}/Episodes", UserId=uid, EnableUserData="true"
+        )["Items"]
+
+    def movies(self, uid):
+        return self.get(
+            f"/Users/{uid}/Items",
+            Recursive="true",
+            IncludeItemTypes="Movie",
+            Filters="IsPlayed",
+            Fields="ProductionYear,UserData,RunTimeTicks,ProviderIds",
         )["Items"]
 
 
@@ -277,8 +286,22 @@ def sort_series(series_list):
     return sorted(by_name, key=lambda s: s["last_activity"] or "", reverse=True)
 
 
-def build_snapshot(entries, config, generated=None):
-    """entries: iterable of (series, seasons, episodes) tuples from Jellyfin."""
+def build_movie(movie):
+    """One played Jellyfin movie as it appears in progress.json."""
+    ticks = movie.get("RunTimeTicks")
+    tmdb = (movie.get("ProviderIds") or {}).get("Tmdb")
+    return {
+        "name": movie.get("Name", ""),
+        "year": movie.get("ProductionYear"),
+        "tmdb": str(tmdb) if tmdb else None,
+        "runtime_min": round(ticks / 6e8) if ticks else None,
+        "last_activity": iso_utc((movie.get("UserData") or {}).get("LastPlayedDate")),
+    }
+
+
+def build_snapshot(entries, config, generated=None, movies=()):
+    """entries: iterable of (series, seasons, episodes) tuples from Jellyfin;
+    movies: Jellyfin movie items (only played ones are kept)."""
     excluded = {name.casefold() for name in config.get("exclude", [])}
     result = []
     for series, seasons, episodes in entries:
@@ -287,7 +310,12 @@ def build_snapshot(entries, config, generated=None):
         built = build_series(series, seasons, episodes, config)
         if built:
             result.append(built)
-    return {"generated": generated or now_utc(), "series": sort_series(result)}
+    films = [
+        build_movie(m)
+        for m in movies
+        if (m.get("UserData") or {}).get("Played") and m.get("Name", "").casefold() not in excluded
+    ]
+    return {"generated": generated or now_utc(), "series": sort_series(result), "movies": sort_series(films)}
 
 
 def build_library(series_list, config, generated=None):
@@ -367,7 +395,7 @@ def main(argv=None):
     client = Jellyfin(settings["JELLYFIN_URL"], settings["JELLYFIN_API_KEY"])
     uid = client.user_id(config["user"], settings.get("JELLYFIN_USER_ID"))
     series_list = client.series(uid)
-    snapshot = build_snapshot(fetch_entries(client, uid, series_list), config)
+    snapshot = build_snapshot(fetch_entries(client, uid, series_list), config, movies=client.movies(uid))
 
     status = 0
     if args.dry_run:
@@ -399,14 +427,14 @@ def write_snapshot(snapshot, push):
             old = json.loads(OUTPUT_PATH.read_text())
         except json.JSONDecodeError:
             old = None
-    count = len(snapshot["series"])
+    count = f"{len(snapshot['series'])} series, {len(snapshot['movies'])} movies"
     if not content_changed(old, snapshot):
-        print(f"sync: unchanged ({count} series), nothing written")
+        print(f"sync: unchanged ({count}), nothing written")
         return 0
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(dump(snapshot))
-    print(f"sync: wrote {OUTPUT_PATH.relative_to(ROOT)} ({count} series)")
+    print(f"sync: wrote {OUTPUT_PATH.relative_to(ROOT)} ({count})")
     if push:
         try:
             git_push(OUTPUT_PATH)

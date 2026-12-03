@@ -42,6 +42,18 @@ def show(name, last, played=True):
     return series(name), [season("s1", 1)], [ep]
 
 
+def movie(name, year=2000, ticks=None, last=None, played=True, mid=None):
+    user_data = {"Played": played}
+    if last:
+        user_data["LastPlayedDate"] = last
+    item = {"Id": mid or name, "Name": name, "UserData": user_data}
+    if year is not None:
+        item["ProductionYear"] = year
+    if ticks is not None:
+        item["RunTimeTicks"] = ticks
+    return item
+
+
 class EpisodeStateTest(unittest.TestCase):
     def test_classification(self):
         self.assertEqual(sync.episode_state({"Played": True}), ("watched", 100))
@@ -168,6 +180,43 @@ class CurrentEpisodeTest(unittest.TestCase):
         ]))
 
 
+class MovieTest(unittest.TestCase):
+    def test_fields_and_runtime_rounding(self):
+        built = sync.build_movie(movie("Die Hard", 1988, ticks=79_200_000_000, last="2026-11-27T01:37:37.6605287Z", mid="abc"))
+        self.assertEqual(built, {
+            "name": "Die Hard", "year": 1988, "tmdb": None, "runtime_min": 132,
+            "last_activity": "2026-11-27T01:37:37Z",
+        })
+        # Ticks are 100 ns: 6e8 per minute. 82.4 min -> 82, 82.6 min -> 83.
+        self.assertEqual(sync.build_movie(movie("A", ticks=49_440_000_000))["runtime_min"], 82)
+        self.assertEqual(sync.build_movie(movie("A", ticks=49_560_000_000))["runtime_min"], 83)
+
+    def test_tmdb_id(self):
+        built = sync.build_movie({"Id": "x", "Name": "Die Hard", "ProviderIds": {"Tmdb": 562}})
+        self.assertEqual(built["tmdb"], "562")
+        self.assertNotIn("id", built)
+
+    def test_missing_runtime_year_date(self):
+        built = sync.build_movie({"Id": "x", "Name": "Bare", "UserData": {"Played": True}})
+        self.assertEqual(built, {"name": "Bare", "year": None, "tmdb": None, "runtime_min": None, "last_activity": None})
+
+    def test_snapshot_keeps_played_sorted_newest_first(self):
+        films = [
+            movie("Undated", 2001),
+            movie("Older", 2002, last="2026-11-01T00:00:00Z"),
+            movie("Unwatched", 2003, played=False),
+            movie("Newer", 2004, last="2026-11-20T00:00:00Z"),
+            movie("Hidden", 2005, last="2026-11-21T00:00:00Z"),
+        ]
+        snap = sync.build_snapshot([show("A", "2026-11-24T00:00:00Z")], {**CONFIG, "exclude": ["HIDDEN"]}, movies=films)
+        self.assertEqual([m["name"] for m in snap["movies"]], ["Newer", "Older", "Undated"])
+        self.assertEqual([s["name"] for s in snap["series"]], ["A"])
+
+    def test_snapshot_without_movies_has_empty_list(self):
+        self.assertEqual(sync.build_snapshot([], CONFIG)["movies"], [])
+
+
+
 class SnapshotTest(unittest.TestCase):
     def test_sorted_by_activity_desc_then_name(self):
         entries = [
@@ -204,6 +253,16 @@ class ChangeDetectionTest(unittest.TestCase):
             [show("A", "2026-11-24T00:00:00Z", played=True), show("B", "2026-11-25T00:00:00Z")], CONFIG
         )
         self.assertTrue(sync.content_changed(before, after))
+
+    def test_new_movie_detected_and_same_movies_stable(self):
+        entries = [show("A", "2026-11-24T00:00:00Z")]
+        film = movie("Frances Ha", 2013, ticks=49_800_000_000, last="2026-11-23T07:03:21.3457959Z")
+        before = sync.build_snapshot(entries, CONFIG, generated="1")
+        after = sync.build_snapshot(entries, CONFIG, generated="2", movies=[film])
+        again = sync.build_snapshot(entries, CONFIG, generated="3", movies=[film])
+        self.assertTrue(sync.content_changed(before, after))
+        # Round trip through the file, as write_snapshot compares against the parsed JSON.
+        self.assertFalse(sync.content_changed(json.loads(sync.dump(after)), again))
 
     def test_missing_previous_file_counts_as_changed(self):
         self.assertTrue(sync.content_changed(None, {"generated": "x", "series": []}))
@@ -264,6 +323,9 @@ class FakeJellyfin:
     def episodes(self, uid, sid):
         return [episode("s1", 1, 1, "Pilot", played=sid == "Watched", last="2026-11-24T00:00:00Z")]
 
+    def movies(self, uid):
+        return [movie("Film", 1999, ticks=60_000_000_000, last="2026-11-25T00:00:00Z")]
+
 
 class MainLibraryTest(unittest.TestCase):
     def setUp(self):
@@ -292,6 +354,8 @@ class MainLibraryTest(unittest.TestCase):
         self.run_main("--no-notify")
         progress = json.loads(sync.OUTPUT_PATH.read_text())
         self.assertEqual([s["name"] for s in progress["series"]], ["Watched"])
+        self.assertEqual(progress["movies"][0]["name"], "Film")
+        self.assertEqual(progress["movies"][0]["runtime_min"], 100)
         self.assertEqual([s["name"] for s in json.loads(self.library.read_text())["series"]], ["Untouched", "Watched"])
         self.library.unlink()
         self.assertIn("unchanged", self.run_main("--no-notify"))

@@ -27,17 +27,12 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2.5px; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 header.site h1 {
-  margin: 0 0 6px;
+  margin: 0 0 1.25rem;
   padding-bottom: 3px;
   font-size: 1.45rem;
   line-height: 1.25;
   font-weight: 700;
   border-bottom: 2px solid var(--ink);
-}
-
-header.site .sub {
-  margin: 0 0 1.25rem;
-  font-size: 0.92rem;
 }
 
 #shows { display: block; }
@@ -180,6 +175,34 @@ header.site .sub {
 }
 
 .tip .code { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* ---- pagination: "Load more" as an Ink text link, count as a quiet caption ---- */
+
+.more {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.more button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--lane);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.more button:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2.5px; }
+.more button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.more .count { font-size: 0.85rem; color: var(--lane); font-variant-numeric: tabular-nums; }
 
 footer.site {
   margin-top: 2rem;
