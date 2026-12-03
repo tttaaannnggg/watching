@@ -209,6 +209,28 @@ class RunTest(unittest.TestCase):
         _, out = self.run_notify([entry("Show", "1", [(1, "a", True)])], dry_run=True, roles={"tmdb:1": "111"})
         self.assertIn("Mari watched **Show** S01E01 · a <@&111>", out)
 
+    def test_movies_are_never_announced(self):
+        film = lambda name: {"Id": name, "Name": name, "ProductionYear": 2000, "RunTimeTicks": 6e10,
+                             "UserData": {"Played": True, "LastPlayedDate": "2026-11-27T00:00:00Z"}}
+        cfg = {"user": "u", "include_inactive": False, "include_specials": False, "exclude": []}
+
+        def run(entries, movies):
+            snap = sync.build_snapshot(entries, cfg, generated="x", movies=movies)
+            self.assertTrue(snap["movies"])
+            sender, out = FakeSender(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(io.StringIO()):
+                notify.run(snap, cfg, self.path, sender, sleep=lambda s: None)
+            return sender, out.getvalue()
+
+        run([entry("Show", "1", [(1, "a", False)])], [film("Die Hard")])
+        self.assertEqual(self.announced(), set())
+        sender, out = run([entry("Show", "1", [(1, "a", False)])], [film("Die Hard"), film("Frances Ha")])
+        self.assertEqual(sender.sent, [])
+        self.assertIn("nothing new", out)
+        sender, _ = run([entry("Show", "1", [(1, "a", True)])], [film("Die Hard"), film("Frances Ha"), film("Heat")])
+        self.assertEqual(sender.sent, ["Mari watched **Show** S01E01 · a" + LINK])
+        self.assertEqual(self.announced(), {"tmdb:1|1|1"})
+
 
 class LoadRolesTest(unittest.TestCase):
     def setUp(self):

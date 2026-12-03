@@ -2,6 +2,7 @@
 
 (() => {
   const SEG_MIN = 2; // px, narrowest segment before a bar wraps
+  const PAGE = 10; // entries rendered at a time
   const main = document.getElementById("shows");
   const footer = document.getElementById("footer");
   const tip = document.getElementById("tip");
@@ -271,12 +272,64 @@
     main.replaceChildren(el("p", "status", text));
   }
 
+  // Render `entries` PAGE at a time: the next page loads when the end of the list scrolls
+  // near the viewport, or from the "Load more" button (always there while more remain).
+  function paginate(entries) {
+    let rendered = 0;
+    let more = null;
+    let count = null;
+    let observer = null;
+
+    function next() {
+      const nodes = entries.slice(rendered, rendered + PAGE).map((e) => e.render(e.item));
+      rendered += nodes.length;
+      main.append(...nodes);
+      for (const node of nodes) {
+        for (const bar of node.querySelectorAll(".bar")) {
+          wire(bar);
+          layout(bar);
+        }
+      }
+      if (!more) return;
+      if (rendered >= entries.length) {
+        if (observer) observer.disconnect();
+        more.remove();
+        return;
+      }
+      count.textContent = `${rendered} of ${entries.length}`;
+      if (observer) {
+        // Re-observing reports the current intersection, so a page that still leaves the
+        // sentinel in range loads the next one too.
+        observer.unobserve(more);
+        observer.observe(more);
+      }
+    }
+
+    main.replaceChildren();
+    if (entries.length > PAGE) {
+      more = el("div", "more");
+      const button = el("button", null, "Load more");
+      button.type = "button";
+      button.addEventListener("click", next);
+      count = el("span", "count");
+      more.append(button, count);
+      main.after(more);
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(
+          (records) => {
+            if (records.some((r) => r.isIntersecting)) next();
+          },
+          { rootMargin: "400px" },
+        );
+      }
+    }
+    next();
+  }
+
   async function load() {
     let data;
     try {
-      const mock = new URLSearchParams(location.search).get("mock") === "movies";
-      const file = mock ? "data/progress.mock.json" : "data/progress.json";
-      const res = await fetch(`${file}?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`data/progress.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       data = await res.json();
     } catch (err) {
@@ -285,23 +338,20 @@
       return;
     }
 
-    // Shows and films in one list, newest activity first (stable, so ties keep sync's order).
+    // Shows and films in one list, newest activity first; undated last (stable, so ties
+    // keep sync's order).
     const series = Array.isArray(data.series) ? data.series : [];
     const movies = Array.isArray(data.movies) ? data.movies : [];
     const entries = [
       ...series.map((item) => ({ item, render: renderCard })),
       ...movies.map((item) => ({ item, render: renderMovie })),
     ];
-    if (movies.length) {
-      const at = (e) => Date.parse(e.item.last_activity) || -Infinity;
-      entries.sort((a, b) => at(b) - at(a));
-    }
+    const at = (e) => Date.parse(e.item.last_activity) || -Infinity;
+    entries.sort((a, b) => at(b) - at(a) || 0);
     if (entries.length === 0) {
       status("Nothing in progress right now.");
     } else {
-      main.replaceChildren(...entries.map((e) => e.render(e.item)));
-      for (const bar of main.querySelectorAll(".bar")) wire(bar);
-      layoutAll();
+      paginate(entries);
       let width = main.clientWidth;
       new ResizeObserver(() => {
         if (main.clientWidth === width) return;
