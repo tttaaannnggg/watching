@@ -160,9 +160,7 @@
     meta.append(now);
     if (movie.last_activity) meta.append(when("watched", movie.last_activity));
 
-    const caption = el("p", "season-caption");
-    caption.append(el("span", "tag", "Movie"));
-    card.append(meta, caption);
+    card.append(meta);
     return card;
   }
 

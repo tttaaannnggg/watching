@@ -101,20 +101,6 @@ header.site .sub {
   color: var(--ink);
 }
 
-/* Ink outline tag, e.g. MOVIE in the season-caption slot. */
-.tag {
-  display: inline-block;
-  padding: 0 0.4em;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  vertical-align: middle;
-}
-
 .bar {
   width: 100%;
   padding-bottom: 7px; /* room for the current-episode dot */
