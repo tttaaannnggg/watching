@@ -3,12 +3,14 @@
 What Mari is watching, synced from Jellyfin. Served at [watching.fujo.dev](https://watching.fujo.dev)
 by GitHub Pages.
 
-Each show is a card with a segmented progress bar: one segment per episode, a wider gap between
-seasons (labelled S1, S2…), watched segments filled, the in-progress one filled up to its playback
-percentage. Very long shows wrap onto several rows instead of overflowing. Above the bar is where
-you are (`S06E10 · 88% · Title`, `Next: S01E08`, or `Finished`); a small dot marks that episode's
-segment. Tap or hover a segment (or focus the bar and use ←/→) for
-`S01E07 · Title · watched/52%/unwatched`.
+Each show is a card with a segmented progress bar for the current season (the one holding the
+next/in-progress episode; the last season once finished, the first before starting): one segment
+per episode *of the current season*, watched segments filled, unwatched ones outlined (an
+in-progress episode still counts as unwatched). Long seasons wrap onto several rows instead of
+overflowing. Directly above the bar is the caption `Season N of M` (M = seasons in the library;
+if the numbering doesn't run 1…M, e.g. only season 6 is present, it just reads `Season 6`). Above that is where you are (`S06E10 · Title`,
+`Next: S01E08`, or `Finished`); a small dot marks that episode's segment. Tap or hover a segment
+(or focus the bar and use ←/→) for `S01E07 · Title · watched/watching/unwatched`.
 
 ## Layout
 

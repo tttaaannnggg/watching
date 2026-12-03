@@ -44,60 +44,62 @@
     return "unwatched";
   }
 
-  function seasonShort(season) {
-    return season.number === 0 ? "Sp" : `S${season.number}`;
+  // The season holding show.current; otherwise the last (finished) or first (not started).
+  function currentSeason(show) {
+    const seasons = show.seasons;
+    const cur = show.current;
+    let offset = 0;
+    if (cur) {
+      for (const season of seasons) {
+        const n = season.episodes.length;
+        const byIndex = cur.index != null && cur.index >= offset && cur.index < offset + n;
+        if (byIndex || (cur.index == null && season.number === cur.s)) return { season, offset };
+        offset += n;
+      }
+    }
+    if (show.total > 0 && show.watched === show.total) {
+      const season = seasons[seasons.length - 1];
+      return { season, offset: show.total - season.episodes.length };
+    }
+    return { season: seasons[0], offset: 0 };
   }
 
-  function seasonLong(season) {
-    const generic = /^season\s+\d+$/i.test(season.name || "");
-    return generic || !season.name ? seasonShort(season) : `${seasonShort(season)} · ${season.name}`;
+  function seasonCaption(show, season) {
+    const count = show.seasons.length;
+    const contiguous = show.seasons.every((s, i) => s.number === i + 1);
+    const name = season.number === 0 ? "Specials" : `Season ${season.number}`;
+    if (contiguous) return `${name} of ${count}`;
+    return name;
   }
 
   // ------------------------------------------------------------ rendering
 
-  function renderBar(show) {
+  function renderBar(show, season, offset, caption) {
     const bar = el("div", "bar");
-    const inProgress = show.seasons.reduce(
-      (n, s) => n + s.episodes.filter((e) => e.state === "in_progress").length, 0);
-    let label = `Watched ${show.watched} of ${show.total} episodes`;
+    const eps = season.episodes;
+    const watched = eps.filter((e) => e.state === "watched").length;
+    const inProgress = eps.filter((e) => e.state === "in_progress").length;
+    let label = `${caption}: watched ${watched} of ${eps.length} episodes`;
     if (inProgress) label += `, ${inProgress} in progress`;
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", label);
     bar.tabIndex = 0;
 
-    const multi = show.seasons.length > 1;
-    let minWidth = (show.seasons.length - 1) * 6;
-    const episodes = [];
+    const cur = show.current;
+    const curIndex = cur ? (cur.index != null ? cur.index - offset : -1) : -1;
+    const segs = el("div", "segs");
+    segs.setAttribute("aria-hidden", "true");
+    eps.forEach((ep, i) => {
+      const seg = el("div", `seg ${ep.state}`);
+      seg.dataset.i = i;
+      const isCurrent = cur && (cur.index != null ? i === curIndex : ep.s === cur.s && ep.e === cur.e);
+      if (isCurrent) seg.classList.add("current");
+      segs.append(seg);
+    });
+    bar.append(segs);
 
-    for (const season of show.seasons) {
-      const n = season.episodes.length;
-      const group = el("div", "season");
-      group.style.flex = `${n} 1 0`;
-      if (multi) {
-        const lab = el("div", "season-label", seasonShort(season));
-        lab.dataset.short = seasonShort(season);
-        lab.dataset.long = seasonLong(season);
-        lab.title = season.name || seasonShort(season);
-        lab.setAttribute("aria-hidden", "true");
-        group.append(lab);
-      }
-      const segs = el("div", "segs");
-      segs.setAttribute("aria-hidden", "true");
-      for (const ep of season.episodes) {
-        const seg = el("div", `seg ${ep.state}`);
-        seg.dataset.i = episodes.length;
-        if (show.current && show.current.index === episodes.length) seg.classList.add("current");
-        episodes.push(ep);
-        segs.append(seg);
-      }
-      group.append(segs);
-      bar.append(group);
-      minWidth += n * SEG_MIN + (n - 1);
-    }
-
-    bar._episodes = episodes;
-    bar._minWidth = minWidth;
-    bar._multi = multi;
+    bar._episodes = eps;
+    bar._minWidth = eps.length * SEG_MIN + Math.max(0, eps.length - 1);
     return bar;
   }
 
@@ -126,18 +128,20 @@
       t.title = fullDate.format(new Date(show.last_activity));
       meta.append(t);
     }
-    card.append(meta, renderBar(show));
+    if (show.seasons && show.seasons.length) {
+      const { season, offset } = currentSeason(show);
+      const caption = seasonCaption(show, season);
+      card.append(meta, el("p", "season-caption", caption), renderBar(show, season, offset, caption));
+    } else {
+      card.append(meta);
+    }
     return card;
   }
 
-  // Switch a bar between one proportional row and wrapped per-season blocks.
+  // Switch a bar between one proportional row and wrapped fixed-width cells.
   function layout(bar) {
     const wrap = bar.clientWidth > 0 && bar.clientWidth < bar._minWidth;
-    if (wrap === bar.classList.contains("wrap")) return;
     bar.classList.toggle("wrap", wrap);
-    for (const lab of bar.querySelectorAll(".season-label")) {
-      lab.textContent = wrap ? lab.dataset.long : lab.dataset.short;
-    }
   }
 
   function layoutAll() {

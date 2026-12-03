@@ -4,7 +4,6 @@
   --paper: #fff;
   --lane: #8a8a8a;
   --seg-gap: 1px;
-  --season-gap: 6px;
   --seg-h: 14px;
 }
 
@@ -95,9 +94,14 @@ header.site .sub {
 
 /* ---- segmented bar: meaning by fill and outline, not colour ---- */
 
+.season-caption {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
 .bar {
-  display: flex;
-  gap: var(--season-gap);
   width: 100%;
   padding-bottom: 7px; /* room for the current-episode dot */
   touch-action: pan-y;
@@ -106,22 +110,6 @@ header.site .sub {
 }
 
 .bar:focus-visible { outline: 2px solid var(--ink); }
-
-.season {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.season-label {
-  font-size: 0.72rem;
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
-}
 
 .segs {
   display: flex;
@@ -166,11 +154,7 @@ header.site .sub {
   z-index: 1;
 }
 
-/* Long shows: each season becomes a block of fixed-width cells that wraps onto rows. */
-.bar.wrap {
-  flex-direction: column;
-  gap: 8px;
-}
+/* Long seasons: fixed-width cells that wrap onto rows. */
 
 .bar.wrap .segs {
   display: grid;
