@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T04:00:26Z",
+ "generated": "2026-12-03T20:24:18Z",
  "series": [
   {
    "name": "Romance of the Three Kingdoms",
@@ -838,6 +838,22 @@
      ]
     }
    ]
+  }
+ ],
+ "movies": [
+  {
+   "name": "Die Hard",
+   "year": 1988,
+   "tmdb": "562",
+   "runtime_min": 132,
+   "last_activity": "2026-11-27T01:37:37Z"
+  },
+  {
+   "name": "Frances Ha",
+   "year": 2013,
+   "tmdb": "121986",
+   "runtime_min": 83,
+   "last_activity": "2026-11-23T07:03:21Z"
   }
  ]
 }
