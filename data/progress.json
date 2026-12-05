@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T02:30:37Z",
+ "generated": "2026-12-05T05:30:51Z",
  "series": [
   {
    "name": "Succession",
@@ -1050,6 +1050,13 @@
   }
  ],
  "movies": [
+  {
+   "name": "Margin Call",
+   "year": 2011,
+   "tmdb": "50839",
+   "runtime_min": 107,
+   "last_activity": "2026-12-05T05:27:47Z"
+  },
   {
    "name": "Die Hard",
    "year": 1988,
