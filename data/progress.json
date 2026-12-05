@@ -1,6 +1,215 @@
 {
- "generated": "2026-12-03T20:24:18Z",
+ "generated": "2026-12-05T01:01:06Z",
  "series": [
+  {
+   "name": "Succession",
+   "year": 2018,
+   "tmdb": "76331",
+   "last_activity": "2026-12-05T01:00:57Z",
+   "watched": 0,
+   "total": 10,
+   "current": {
+    "s": 1,
+    "e": 1,
+    "title": "Celebration",
+    "state": "in_progress",
+    "pct": 22,
+    "index": 0
+   },
+   "seasons": [
+    {
+     "number": 1,
+     "name": "Season 1",
+     "episodes": [
+      {
+       "s": 1,
+       "e": 1,
+       "title": "Celebration",
+       "state": "in_progress",
+       "pct": 22
+      },
+      {
+       "s": 1,
+       "e": 2,
+       "title": "Sh*t Show at the F**k Factory",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 3,
+       "title": "Lifeboats",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 4,
+       "title": "Sad Sack Wasp Trap",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 5,
+       "title": "I Went to Market",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 6,
+       "title": "Which Side Are You On?",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 7,
+       "title": "Austerlitz",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 8,
+       "title": "Prague",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 9,
+       "title": "Pre-Nuptial",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 10,
+       "title": "Nobody Is Ever Missing",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The Wire",
+   "year": 2002,
+   "tmdb": "1438",
+   "last_activity": "2026-12-05T00:45:21Z",
+   "watched": 0,
+   "total": 13,
+   "current": {
+    "s": 1,
+    "e": 1,
+    "title": "The Target",
+    "state": "in_progress",
+    "pct": 10,
+    "index": 0
+   },
+   "seasons": [
+    {
+     "number": 1,
+     "name": "Season 1",
+     "episodes": [
+      {
+       "s": 1,
+       "e": 1,
+       "title": "The Target",
+       "state": "in_progress",
+       "pct": 10
+      },
+      {
+       "s": 1,
+       "e": 2,
+       "title": "The Detail",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 3,
+       "title": "The Buys",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 4,
+       "title": "Old Cases",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 5,
+       "title": "The Pager",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 6,
+       "title": "The Wire",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 7,
+       "title": "One Arrest",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 8,
+       "title": "Lessons",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 9,
+       "title": "Game Day",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 10,
+       "title": "The Cost",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 11,
+       "title": "The Hunt",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 12,
+       "title": "Cleaning Up",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 13,
+       "title": "Sentencing",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  },
   {
    "name": "Romance of the Three Kingdoms",
    "year": 1994,
