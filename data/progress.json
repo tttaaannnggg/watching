@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-05T01:01:06Z",
+ "generated": "2026-12-05T01:30:41Z",
  "series": [
   {
    "name": "Succession",
    "year": 2018,
    "tmdb": "76331",
-   "last_activity": "2026-12-05T01:00:57Z",
+   "last_activity": "2026-12-05T01:30:34Z",
    "watched": 0,
    "total": 10,
    "current": {
@@ -13,7 +13,7 @@
     "e": 1,
     "title": "Celebration",
     "state": "in_progress",
-    "pct": 22,
+    "pct": 63,
     "index": 0
    },
    "seasons": [
@@ -26,7 +26,7 @@
        "e": 1,
        "title": "Celebration",
        "state": "in_progress",
-       "pct": 22
+       "pct": 63
       },
       {
        "s": 1,
