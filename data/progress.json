@@ -1,6 +1,51 @@
 {
- "generated": "2026-12-05T05:30:51Z",
+ "generated": "2026-12-08T01:30:26Z",
  "series": [
+  {
+   "name": "JoJo's Bizarre Adventure",
+   "year": 2012,
+   "tmdb": "45790",
+   "last_activity": "2026-12-08T01:09:21Z",
+   "watched": 4,
+   "total": 4,
+   "current": null,
+   "seasons": [
+    {
+     "number": 6,
+     "name": "Season 6",
+     "episodes": [
+      {
+       "s": 6,
+       "e": 7,
+       "title": "Tusk (1)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 8,
+       "title": "Tusk (2)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 9,
+       "title": "Scary Monsters (1)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 10,
+       "title": "Scary Monsters (2)",
+       "state": "watched",
+       "pct": 100
+      }
+     ]
+    }
+   ]
+  },
   {
    "name": "Succession",
    "year": 2018,
@@ -841,58 +886,6 @@
        "title": "Three Divided United by Jin",
        "state": "unwatched",
        "pct": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "JoJo's Bizarre Adventure",
-   "year": 2012,
-   "tmdb": "45790",
-   "last_activity": "2026-11-24T06:00:17Z",
-   "watched": 3,
-   "total": 4,
-   "current": {
-    "s": 6,
-    "e": 10,
-    "title": "Scary Monsters (2)",
-    "state": "in_progress",
-    "pct": 88,
-    "index": 3
-   },
-   "seasons": [
-    {
-     "number": 6,
-     "name": "Season 6",
-     "episodes": [
-      {
-       "s": 6,
-       "e": 7,
-       "title": "Tusk (1)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 8,
-       "title": "Tusk (2)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 9,
-       "title": "Scary Monsters (1)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 10,
-       "title": "Scary Monsters (2)",
-       "state": "in_progress",
-       "pct": 88
       }
      ]
     }
