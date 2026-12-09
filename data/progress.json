@@ -1,65 +1,20 @@
 {
- "generated": "2026-12-08T07:00:31Z",
+ "generated": "2026-12-09T01:31:01Z",
  "series": [
-  {
-   "name": "JoJo's Bizarre Adventure",
-   "year": 2012,
-   "tmdb": "45790",
-   "last_activity": "2026-12-08T01:09:21Z",
-   "watched": 4,
-   "total": 4,
-   "current": null,
-   "seasons": [
-    {
-     "number": 6,
-     "name": "Season 6",
-     "episodes": [
-      {
-       "s": 6,
-       "e": 7,
-       "title": "Tusk (1)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 8,
-       "title": "Tusk (2)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 9,
-       "title": "Scary Monsters (1)",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 6,
-       "e": 10,
-       "title": "Scary Monsters (2)",
-       "state": "watched",
-       "pct": 100
-      }
-     ]
-    }
-   ]
-  },
   {
    "name": "Succession",
    "year": 2018,
    "tmdb": "76331",
-   "last_activity": "2026-12-05T02:26:02Z",
+   "last_activity": "2026-12-09T01:30:51Z",
    "watched": 1,
    "total": 10,
    "current": {
     "s": 1,
-    "e": 3,
-    "title": "Lifeboats",
-    "state": "unwatched",
-    "pct": 0,
-    "index": 2
+    "e": 2,
+    "title": "Sh*t Show at the F**k Factory",
+    "state": "in_progress",
+    "pct": 51,
+    "index": 1
    },
    "seasons": [
     {
@@ -77,8 +32,8 @@
        "s": 1,
        "e": 2,
        "title": "Sh*t Show at the F**k Factory",
-       "state": "unwatched",
-       "pct": 0
+       "state": "in_progress",
+       "pct": 51
       },
       {
        "s": 1,
@@ -135,6 +90,51 @@
        "title": "Nobody Is Ever Missing",
        "state": "unwatched",
        "pct": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "JoJo's Bizarre Adventure",
+   "year": 2012,
+   "tmdb": "45790",
+   "last_activity": "2026-12-08T01:09:21Z",
+   "watched": 4,
+   "total": 4,
+   "current": null,
+   "seasons": [
+    {
+     "number": 6,
+     "name": "Season 6",
+     "episodes": [
+      {
+       "s": 6,
+       "e": 7,
+       "title": "Tusk (1)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 8,
+       "title": "Tusk (2)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 9,
+       "title": "Scary Monsters (1)",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 6,
+       "e": 10,
+       "title": "Scary Monsters (2)",
+       "state": "watched",
+       "pct": 100
       }
      ]
     }
