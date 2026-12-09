@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-09T01:31:01Z",
+ "generated": "2026-12-09T02:00:06Z",
  "series": [
   {
    "name": "Succession",
    "year": 2018,
    "tmdb": "76331",
-   "last_activity": "2026-12-09T01:30:51Z",
-   "watched": 1,
+   "last_activity": "2026-12-09T01:59:57Z",
+   "watched": 2,
    "total": 10,
    "current": {
     "s": 1,
-    "e": 2,
-    "title": "Sh*t Show at the F**k Factory",
-    "state": "in_progress",
-    "pct": 51,
-    "index": 1
+    "e": 3,
+    "title": "Lifeboats",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 2
    },
    "seasons": [
     {
@@ -32,8 +32,8 @@
        "s": 1,
        "e": 2,
        "title": "Sh*t Show at the F**k Factory",
-       "state": "in_progress",
-       "pct": 51
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
