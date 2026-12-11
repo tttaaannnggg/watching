@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T02:30:41Z",
+ "generated": "2026-12-11T04:31:06Z",
  "series": [
   {
    "name": "Succession",
@@ -766,6 +766,13 @@
   }
  ],
  "movies": [
+  {
+   "name": "Casino Royale",
+   "year": 2006,
+   "tmdb": "36557",
+   "runtime_min": 145,
+   "last_activity": "2026-12-11T04:29:27Z"
+  },
   {
    "name": "Margin Call",
    "year": 2011,
