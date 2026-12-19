@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-19T05:30:21Z",
+ "generated": "2026-12-19T06:01:06Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-19T05:30:20Z",
+   "last_activity": "2026-12-19T06:00:57Z",
    "watched": 0,
    "total": 13,
    "current": {
@@ -13,7 +13,7 @@
     "e": 1,
     "title": "The Target",
     "state": "in_progress",
-    "pct": 50,
+    "pct": 81,
     "index": 0
    },
    "seasons": [
@@ -26,7 +26,7 @@
        "e": 1,
        "title": "The Target",
        "state": "in_progress",
-       "pct": 50
+       "pct": 81
       },
       {
        "s": 1,
