@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-19T07:31:06Z",
+ "generated": "2026-12-20T04:00:41Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-19T07:28:44Z",
+   "last_activity": "2026-12-20T03:59:15Z",
    "watched": 2,
    "total": 13,
    "current": {
     "s": 1,
-    "e": 3,
-    "title": "The Buys",
+    "e": 4,
+    "title": "Old Cases",
     "state": "unwatched",
     "pct": 0,
-    "index": 2
+    "index": 3
    },
    "seasons": [
     {
