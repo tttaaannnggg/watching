@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-22T20:00:51Z",
+ "generated": "2026-12-22T20:31:06Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-22T20:00:32Z",
-   "watched": 4,
+   "last_activity": "2026-12-22T20:31:05Z",
+   "watched": 5,
    "total": 13,
    "current": {
     "s": 1,
-    "e": 5,
-    "title": "The Pager",
-    "state": "in_progress",
-    "pct": 70,
-    "index": 4
+    "e": 6,
+    "title": "The Wire",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 5
    },
    "seasons": [
     {
@@ -53,8 +53,8 @@
        "s": 1,
        "e": 5,
        "title": "The Pager",
-       "state": "in_progress",
-       "pct": 70
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
