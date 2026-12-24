@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-24T06:00:56Z",
+ "generated": "2026-12-24T06:30:56Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-24T06:00:49Z",
+   "last_activity": "2026-12-24T06:30:51Z",
    "watched": 6,
    "total": 13,
    "current": {
@@ -13,7 +13,7 @@
     "e": 7,
     "title": "One Arrest",
     "state": "in_progress",
-    "pct": 24,
+    "pct": 70,
     "index": 6
    },
    "seasons": [
@@ -68,7 +68,7 @@
        "e": 7,
        "title": "One Arrest",
        "state": "in_progress",
-       "pct": 24
+       "pct": 70
       },
       {
        "s": 1,
