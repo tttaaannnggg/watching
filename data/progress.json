@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-25T05:30:31Z",
+ "generated": "2026-12-25T06:01:06Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-25T05:30:25Z",
-   "watched": 7,
+   "last_activity": "2026-12-25T05:36:43Z",
+   "watched": 8,
    "total": 13,
    "current": {
     "s": 1,
-    "e": 8,
-    "title": "Lessons",
-    "state": "in_progress",
-    "pct": 89,
-    "index": 7
+    "e": 9,
+    "title": "Game Day",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 8
    },
    "seasons": [
     {
@@ -74,8 +74,8 @@
        "s": 1,
        "e": 8,
        "title": "Lessons",
-       "state": "in_progress",
-       "pct": 89
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
