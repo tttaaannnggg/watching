@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-25T06:01:06Z",
+ "generated": "2026-12-25T15:00:21Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-25T05:36:43Z",
-   "watched": 8,
-   "total": 13,
+   "last_activity": "2026-12-25T14:32:37Z",
+   "watched": 9,
+   "total": 25,
    "current": {
     "s": 1,
-    "e": 9,
-    "title": "Game Day",
+    "e": 10,
+    "title": "The Cost",
     "state": "unwatched",
     "pct": 0,
-    "index": 8
+    "index": 9
    },
    "seasons": [
     {
@@ -81,8 +81,8 @@
        "s": 1,
        "e": 9,
        "title": "Game Day",
-       "state": "unwatched",
-       "pct": 0
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
@@ -109,6 +109,96 @@
        "s": 1,
        "e": 13,
        "title": "Sentencing",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Season 2",
+     "episodes": [
+      {
+       "s": 2,
+       "e": 1,
+       "title": "Ebb Tide",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 2,
+       "title": "Collateral Damage",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 3,
+       "title": "Hot Shots",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 4,
+       "title": "Hard Cases",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 5,
+       "title": "Undertow",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 6,
+       "title": "All Prologue",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 7,
+       "title": "Backwash",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 8,
+       "title": "Duck and Cover",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 9,
+       "title": "Stray Rounds",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 10,
+       "title": "Storm Warnings",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 11,
+       "title": "Bad Dreams",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 12,
+       "title": "Port in a Storm",
        "state": "unwatched",
        "pct": 0
       }
