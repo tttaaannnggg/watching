@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-28T00:30:11Z",
+ "generated": "2026-12-28T01:00:16Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-28T00:30:01Z",
-   "watched": 10,
+   "last_activity": "2026-12-28T01:00:08Z",
+   "watched": 11,
    "total": 25,
    "current": {
     "s": 1,
-    "e": 12,
-    "title": "Cleaning Up",
-    "state": "in_progress",
-    "pct": 40,
-    "index": 11
+    "e": 13,
+    "title": "Sentencing",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 12
    },
    "seasons": [
     {
@@ -102,8 +102,8 @@
        "s": 1,
        "e": 12,
        "title": "Cleaning Up",
-       "state": "in_progress",
-       "pct": 40
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
