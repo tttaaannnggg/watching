@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T05:30:09Z",
+ "generated": "2026-12-28T08:01:00Z",
  "series": [
   {
    "name": "The Wire",
@@ -856,6 +856,13 @@
   }
  ],
  "movies": [
+  {
+   "name": "Castration Movie Anthology I. Traps",
+   "year": 2024,
+   "tmdb": "1243479",
+   "runtime_min": 276,
+   "last_activity": "2026-12-28T08:00:56Z"
+  },
   {
    "name": "Tranny Jackass",
    "year": 2026,
