@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-28T01:30:57Z",
+ "generated": "2026-12-28T04:01:00Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-28T01:03:24Z",
+   "last_activity": "2026-12-28T04:00:53Z",
    "watched": 12,
    "total": 25,
    "current": {
     "s": 1,
     "e": 13,
     "title": "Sentencing",
-    "state": "unwatched",
-    "pct": 0,
+    "state": "in_progress",
+    "pct": 19,
     "index": 12
    },
    "seasons": [
@@ -109,8 +109,8 @@
        "s": 1,
        "e": 13,
        "title": "Sentencing",
-       "state": "unwatched",
-       "pct": 0
+       "state": "in_progress",
+       "pct": 19
       }
      ]
     },
