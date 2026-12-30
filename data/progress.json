@@ -1,6 +1,365 @@
 {
- "generated": "2026-12-30T06:30:51Z",
+ "generated": "2026-12-30T07:00:46Z",
  "series": [
+  {
+   "name": "Romance of the Three Kingdoms",
+   "year": 1994,
+   "tmdb": "72645",
+   "last_activity": "2026-12-30T07:00:44Z",
+   "watched": 7,
+   "total": 47,
+   "current": {
+    "s": 1,
+    "e": 9,
+    "title": "Sun Ce's Founding",
+    "state": "in_progress",
+    "pct": 19,
+    "index": 8
+   },
+   "seasons": [
+    {
+     "number": 1,
+     "name": "Act 1 - Deer-Hunt of Heroes",
+     "episodes": [
+      {
+       "s": 1,
+       "e": 1,
+       "title": "Oath of the Peach Garden",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 2,
+       "title": "The Crisis of Ten Attendants",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 3,
+       "title": "Dong Zhuo Domineers the Capital",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 4,
+       "title": "Mengde Presents a Blade",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 5,
+       "title": "Three Heroes Duel Lü Bu",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 6,
+       "title": "The Chain-Link Strategem",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 7,
+       "title": "Fengyi Pavilion",
+       "state": "in_progress",
+       "pct": 52
+      },
+      {
+       "s": 1,
+       "e": 8,
+       "title": "Thrice Offering of Xu Province",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 9,
+       "title": "Sun Ce's Founding",
+       "state": "in_progress",
+       "pct": 19
+      },
+      {
+       "s": 1,
+       "e": 10,
+       "title": "Arrow Through the Halberd",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 11,
+       "title": "Battle of Wancheng",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 12,
+       "title": "White Gate Tower (Part 1)",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 13,
+       "title": "White Gate Tower (Part 2)",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 14,
+       "title": "Discussing Heroes Over Wine",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 15,
+       "title": "Yuan and Cao Raise Troops",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 16,
+       "title": "Guan Yu's Three Terms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 17,
+       "title": "Hanging the Seal and Locking the Gold",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 18,
+       "title": "Lone Journey of a Thousand Miles",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 19,
+       "title": "Reunion in an Old City",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 20,
+       "title": "Death of Sun Ce",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 21,
+       "title": "Battle of Guandu (Part 1)",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 22,
+       "title": "Battle of Guandu (Part 2)",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 1,
+       "e": 23,
+       "title": "Fall of Yuan Shao",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Act 2 - The Battle of Red Cliffs",
+     "episodes": [
+      {
+       "s": 2,
+       "e": 2,
+       "title": "Liu Bei Seeks the Virtuous",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 6,
+       "title": "Refugees Cross the River",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 11,
+       "title": "Thatched Boats Borrowing Arrows",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 15,
+       "title": "Sir Zhuge Prays for Winds",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 19,
+       "title": "The Beauty Trap",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 22,
+       "title": "Angering Zhou Yu Thrice",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": null,
+       "title": "Romance of the Three Kingdoms",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  },
   {
    "name": "The Wire",
    "year": 2002,
@@ -340,365 +699,6 @@
        "title": "Scary Monsters (2)",
        "state": "watched",
        "pct": 100
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Romance of the Three Kingdoms",
-   "year": 1994,
-   "tmdb": "72645",
-   "last_activity": "2026-11-30T03:49:13Z",
-   "watched": 7,
-   "total": 47,
-   "current": {
-    "s": 1,
-    "e": 10,
-    "title": "Arrow Through the Halberd",
-    "state": "unwatched",
-    "pct": 0,
-    "index": 9
-   },
-   "seasons": [
-    {
-     "number": 1,
-     "name": "Act 1 - Deer-Hunt of Heroes",
-     "episodes": [
-      {
-       "s": 1,
-       "e": 1,
-       "title": "Oath of the Peach Garden",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 2,
-       "title": "The Crisis of Ten Attendants",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 3,
-       "title": "Dong Zhuo Domineers the Capital",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 4,
-       "title": "Mengde Presents a Blade",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 5,
-       "title": "Three Heroes Duel Lü Bu",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 6,
-       "title": "The Chain-Link Strategem",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 7,
-       "title": "Fengyi Pavilion",
-       "state": "in_progress",
-       "pct": 52
-      },
-      {
-       "s": 1,
-       "e": 8,
-       "title": "Thrice Offering of Xu Province",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 9,
-       "title": "Sun Ce's Founding",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 10,
-       "title": "Arrow Through the Halberd",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 11,
-       "title": "Battle of Wancheng",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 12,
-       "title": "White Gate Tower (Part 1)",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 13,
-       "title": "White Gate Tower (Part 2)",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 14,
-       "title": "Discussing Heroes Over Wine",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 15,
-       "title": "Yuan and Cao Raise Troops",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 16,
-       "title": "Guan Yu's Three Terms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 17,
-       "title": "Hanging the Seal and Locking the Gold",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 18,
-       "title": "Lone Journey of a Thousand Miles",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 19,
-       "title": "Reunion in an Old City",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 20,
-       "title": "Death of Sun Ce",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 21,
-       "title": "Battle of Guandu (Part 1)",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 22,
-       "title": "Battle of Guandu (Part 2)",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 1,
-       "e": 23,
-       "title": "Fall of Yuan Shao",
-       "state": "unwatched",
-       "pct": 0
-      }
-     ]
-    },
-    {
-     "number": 2,
-     "name": "Act 2 - The Battle of Red Cliffs",
-     "episodes": [
-      {
-       "s": 2,
-       "e": 2,
-       "title": "Liu Bei Seeks the Virtuous",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 6,
-       "title": "Refugees Cross the River",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 11,
-       "title": "Thatched Boats Borrowing Arrows",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 15,
-       "title": "Sir Zhuge Prays for Winds",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 19,
-       "title": "The Beauty Trap",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 22,
-       "title": "Angering Zhou Yu Thrice",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": null,
-       "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
       }
      ]
     }
