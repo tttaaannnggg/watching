@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-30T07:00:46Z",
+ "generated": "2026-12-30T07:30:51Z",
  "series": [
   {
    "name": "Romance of the Three Kingdoms",
    "year": 1994,
    "tmdb": "72645",
-   "last_activity": "2026-12-30T07:00:44Z",
-   "watched": 7,
+   "last_activity": "2026-12-30T07:30:44Z",
+   "watched": 8,
    "total": 47,
    "current": {
     "s": 1,
-    "e": 9,
-    "title": "Sun Ce's Founding",
-    "state": "in_progress",
-    "pct": 19,
-    "index": 8
+    "e": 10,
+    "title": "Arrow Through the Halberd",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 9
    },
    "seasons": [
     {
@@ -81,8 +81,8 @@
        "s": 1,
        "e": 9,
        "title": "Sun Ce's Founding",
-       "state": "in_progress",
-       "pct": 19
+       "state": "watched",
+       "pct": 100
       },
       {
        "s": 1,
