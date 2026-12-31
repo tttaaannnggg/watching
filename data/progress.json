@@ -1,6 +1,211 @@
 {
- "generated": "2026-12-30T08:00:16Z",
+ "generated": "2026-12-31T01:31:00Z",
  "series": [
+  {
+   "name": "The Wire",
+   "year": 2002,
+   "tmdb": "1438",
+   "last_activity": "2026-12-31T01:30:04Z",
+   "watched": 14,
+   "total": 25,
+   "current": {
+    "s": 2,
+    "e": 3,
+    "title": "Hot Shots",
+    "state": "unwatched",
+    "pct": 0,
+    "index": 15
+   },
+   "seasons": [
+    {
+     "number": 1,
+     "name": "Season 1",
+     "episodes": [
+      {
+       "s": 1,
+       "e": 1,
+       "title": "The Target",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 2,
+       "title": "The Detail",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 3,
+       "title": "The Buys",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 4,
+       "title": "Old Cases",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 5,
+       "title": "The Pager",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 6,
+       "title": "The Wire",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 7,
+       "title": "One Arrest",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 8,
+       "title": "Lessons",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 9,
+       "title": "Game Day",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 10,
+       "title": "The Cost",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 11,
+       "title": "The Hunt",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 12,
+       "title": "Cleaning Up",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 1,
+       "e": 13,
+       "title": "Sentencing",
+       "state": "watched",
+       "pct": 100
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "name": "Season 2",
+     "episodes": [
+      {
+       "s": 2,
+       "e": 1,
+       "title": "Ebb Tide",
+       "state": "watched",
+       "pct": 100
+      },
+      {
+       "s": 2,
+       "e": 2,
+       "title": "Collateral Damage",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 3,
+       "title": "Hot Shots",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 4,
+       "title": "Hard Cases",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 5,
+       "title": "Undertow",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 6,
+       "title": "All Prologue",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 7,
+       "title": "Backwash",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 8,
+       "title": "Duck and Cover",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 9,
+       "title": "Stray Rounds",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 10,
+       "title": "Storm Warnings",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 11,
+       "title": "Bad Dreams",
+       "state": "unwatched",
+       "pct": 0
+      },
+      {
+       "s": 2,
+       "e": 12,
+       "title": "Port in a Storm",
+       "state": "unwatched",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  },
   {
    "name": "Romance of the Three Kingdoms",
    "year": 1994,
@@ -353,211 +558,6 @@
        "s": 2,
        "e": null,
        "title": "Romance of the Three Kingdoms",
-       "state": "unwatched",
-       "pct": 0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "The Wire",
-   "year": 2002,
-   "tmdb": "1438",
-   "last_activity": "2026-12-30T06:14:17Z",
-   "watched": 14,
-   "total": 25,
-   "current": {
-    "s": 2,
-    "e": 2,
-    "title": "Collateral Damage",
-    "state": "unwatched",
-    "pct": 0,
-    "index": 14
-   },
-   "seasons": [
-    {
-     "number": 1,
-     "name": "Season 1",
-     "episodes": [
-      {
-       "s": 1,
-       "e": 1,
-       "title": "The Target",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 2,
-       "title": "The Detail",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 3,
-       "title": "The Buys",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 4,
-       "title": "Old Cases",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 5,
-       "title": "The Pager",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 6,
-       "title": "The Wire",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 7,
-       "title": "One Arrest",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 8,
-       "title": "Lessons",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 9,
-       "title": "Game Day",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 10,
-       "title": "The Cost",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 11,
-       "title": "The Hunt",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 12,
-       "title": "Cleaning Up",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 1,
-       "e": 13,
-       "title": "Sentencing",
-       "state": "watched",
-       "pct": 100
-      }
-     ]
-    },
-    {
-     "number": 2,
-     "name": "Season 2",
-     "episodes": [
-      {
-       "s": 2,
-       "e": 1,
-       "title": "Ebb Tide",
-       "state": "watched",
-       "pct": 100
-      },
-      {
-       "s": 2,
-       "e": 2,
-       "title": "Collateral Damage",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 3,
-       "title": "Hot Shots",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 4,
-       "title": "Hard Cases",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 5,
-       "title": "Undertow",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 6,
-       "title": "All Prologue",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 7,
-       "title": "Backwash",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 8,
-       "title": "Duck and Cover",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 9,
-       "title": "Stray Rounds",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 10,
-       "title": "Storm Warnings",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 11,
-       "title": "Bad Dreams",
-       "state": "unwatched",
-       "pct": 0
-      },
-      {
-       "s": 2,
-       "e": 12,
-       "title": "Port in a Storm",
        "state": "unwatched",
        "pct": 0
       }
