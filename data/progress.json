@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-31T01:31:00Z",
+ "generated": "2026-12-31T02:00:41Z",
  "series": [
   {
    "name": "The Wire",
    "year": 2002,
    "tmdb": "1438",
-   "last_activity": "2026-12-31T01:30:04Z",
+   "last_activity": "2026-12-31T02:00:39Z",
    "watched": 14,
    "total": 25,
    "current": {
     "s": 2,
-    "e": 3,
-    "title": "Hot Shots",
-    "state": "unwatched",
-    "pct": 0,
-    "index": 15
+    "e": 2,
+    "title": "Collateral Damage",
+    "state": "in_progress",
+    "pct": 46,
+    "index": 14
    },
    "seasons": [
     {
@@ -129,8 +129,8 @@
        "s": 2,
        "e": 2,
        "title": "Collateral Damage",
-       "state": "unwatched",
-       "pct": 0
+       "state": "in_progress",
+       "pct": 46
       },
       {
        "s": 2,
